@@ -1,0 +1,147 @@
+.product-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+.product-main {
+  display: grid;
+  grid-template-columns: 500px 1fr;
+  gap: 40px;
+
+  align-items: start;
+}
+
+/* ---------------- */
+/* Галерея */
+/* ---------------- */
+
+.product-image {
+  width: 500px;
+}
+
+.product-image img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+
+  border-radius: 12px;
+}
+
+/* ---------------- */
+/* Информация */
+/* ---------------- */
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  text-align: left;
+}
+
+.product-title {
+  font-size: 28px;
+  font-weight: 600;
+
+  margin: 0;
+}
+
+.product-price {
+  font-size: 36px;
+  font-weight: 700;
+
+  color: #111;
+}
+
+.product-stock {
+  color: green;
+  font-weight: 500;
+}
+
+/* ---------------- */
+/* Количество */
+/* ---------------- */
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.quantity-box input {
+  width: 60px;
+
+  padding: 6px;
+
+  text-align: center;
+}
+
+/* ---------------- */
+/* Кнопка */
+/* ---------------- */
+
+.add-cart-btn {
+  width: 100%;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #ff7a00;
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.add-cart-btn:hover {
+  background: #e66e00;
+}
+
+/* ---------------- */
+/* Описание */
+/* ---------------- */
+
+.product-description {
+  margin-top: 20px;
+}
+
+.product-description h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.product-description p {
+  line-height: 1.6;
+}
+
+/* ---------------- */
+/* Похожие товары */
+/* ---------------- */
+
+.related-products {
+  margin-top: 60px;
+}
+
+.related-products h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.related-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+
+  gap: 20px;
+}

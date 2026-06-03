@@ -1,0 +1,9 @@
+.catalog-page {
+  display: grid;
+
+  grid-template-columns: 280px 1fr;
+
+  gap: 30px;
+
+  padding: 30px;
+}
