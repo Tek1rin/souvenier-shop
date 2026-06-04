@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import pg from "pg";
+import bcrypt from "bcryptjs";
 
 const app = express();
 
@@ -189,6 +190,160 @@ app.delete("/products/:id", async (req, res) => {
 
     res.json({
       success: true,
+    });
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});
+
+app.get("/users", async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT
+        id,
+        username,
+        email,
+        role,
+        created_at
+      FROM users
+      ORDER BY id
+    `);
+
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});
+
+app.put("/users/:id/role", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const { role } = req.body;
+
+    const result = await pool.query(
+      `
+      UPDATE users
+      SET role = $1
+      WHERE id = $2
+      RETURNING *
+      `,
+      [role, id],
+    );
+
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});
+
+app.delete("/users/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const user = await pool.query("SELECT role FROM users WHERE id = $1", [id]);
+
+    if (user.rows.length > 0 && user.rows[0].role === "admin") {
+      return res.status(403).json({
+        error: "Неможливо видалити адміністратора",
+      });
+    }
+
+    await pool.query("DELETE FROM users WHERE id = $1", [id]);
+
+    res.json({
+      success: true,
+    });
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});
+
+app.post("/register", async (req, res) => {
+  try {
+    const { username, email, password } = req.body;
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const result = await pool.query(
+      `
+      INSERT INTO users
+      (
+        username,
+        email,
+        password_hash
+      )
+      VALUES
+      (
+        $1,
+        $2,
+        $3
+      )
+      RETURNING id, username, email, role
+      `,
+      [username, email, hashedPassword],
+    );
+
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});
+
+app.post("/login", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    const result = await pool.query(
+      `
+      SELECT *
+      FROM users
+      WHERE email = $1
+      `,
+      [email],
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(401).json({
+        error: "Користувача не знайдено",
+      });
+    }
+
+    const user = result.rows[0];
+
+    const validPassword = await bcrypt.compare(password, user.password_hash);
+
+    if (!validPassword) {
+      return res.status(401).json({
+        error: "Невірний пароль",
+      });
+    }
+
+    res.json({
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      role: user.role,
     });
   } catch (err) {
     console.error(err);

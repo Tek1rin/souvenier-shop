@@ -14,6 +14,28 @@ export default function ProductPage() {
 
   const [relatedProducts, setRelatedProducts] = useState([]);
 
+  const addToCart = () => {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existingItem = cart.find((item) => item.id === product.id);
+
+    if (existingItem) {
+      existingItem.quantity += quantity;
+    } else {
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image_url: product.image_url,
+        quantity,
+      });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("Товар додано до кошика");
+  };
+
   useEffect(() => {
     fetch(`http://localhost:3000/products/${id}`)
       .then((res) => res.json())
@@ -82,7 +104,9 @@ export default function ProductPage() {
             />
           </div>
 
-          <button className="add-cart-btn">Додати до кошика</button>
+          <button className="add-cart-btn" onClick={addToCart}>
+            Додати до кошика
+          </button>
         </div>
       </div>
 
