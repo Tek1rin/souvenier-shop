@@ -52,31 +52,47 @@ export default function CartPage() {
   };
 
   return (
-    <div>
-      <h1>Кошик</h1>
+    <div className="cart-page">
+      <div className="cart-items">
+        {cart.map((item) => (
+          <div key={item.id} className="cart-item">
+            <img src={item.image_url} alt={item.name} />
 
-      {cart.map((item) => (
-        <div key={item.id}>
-          <h3>{item.name}</h3>
+            <div className="cart-item-info">
+              <h3>{item.name}</h3>
 
-          <p>
-            {item.price} € × {item.quantity}
-          </p>
+              <p>
+                {item.price} € × {item.quantity}
+              </p>
 
-          <p>Всього: {item.price * item.quantity} €</p>
+              <p>Всього: {item.price * item.quantity} €</p>
 
-          <div className="quantity-controls">
-            <button onClick={() => decreaseQuantity(item.id)}>-</button>
+              <div className="quantity-controls">
+                <button onClick={() => decreaseQuantity(item.id)}>-</button>
 
-            <span>{item.quantity}</span>
+                <span>{item.quantity}</span>
 
-            <button onClick={() => increaseQuantity(item.id)}>+</button>
+                <button onClick={() => increaseQuantity(item.id)}>+</button>
+              </div>
+
+              <button
+                className="remove-btn"
+                onClick={() => removeItem(item.id)}
+              >
+                Видалити
+              </button>
+            </div>
           </div>
+        ))}
+      </div>
 
-          <button onClick={() => removeItem(item.id)}>Видалити</button>
-        </div>
-      ))}
-      <h2>Разом: {totalPrice} €</h2>
+      <div className="cart-summary">
+        <h2>Разом</h2>
+
+        <div className="cart-total">{totalPrice} €</div>
+
+        <button className="checkout-btn">Оформити замовлення</button>
+      </div>
     </div>
   );
 }
