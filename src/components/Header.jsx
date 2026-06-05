@@ -6,6 +6,10 @@ import AuthModal from "./AuthModal";
 export default function Header() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <div className="page-wrapper">
       <header className="header">
@@ -28,6 +32,7 @@ export default function Header() {
 
             <Link to="/cart">
               <img className="nav-icon" src="cart.png" alt="Кошик" />
+              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
             </Link>
 
             <button onClick={() => setIsAuthOpen(true)}>
