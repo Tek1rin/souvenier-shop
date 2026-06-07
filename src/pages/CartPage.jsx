@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useContext } from "react";
+import { Link } from "react-router-dom";
+import { CartContext } from "../context/CartContext";
+
 import "./CartPage.css";
 
 export default function CartPage() {
-  const [cart, setCart] = useState(() => {
-    return JSON.parse(localStorage.getItem("cart")) || [];
-  });
+  const { cart, setCart } = useContext(CartContext);
 
   const removeItem = (id) => {
     const updatedCart = cart.filter((item) => item.id !== id);
@@ -47,8 +48,6 @@ export default function CartPage() {
       .filter((item) => item.quantity > 0);
 
     setCart(updatedCart);
-
-    localStorage.setItem("cart", JSON.stringify(updatedCart));
   };
 
   return (
@@ -91,7 +90,9 @@ export default function CartPage() {
 
         <div className="cart-total">{totalPrice} €</div>
 
-        <button className="checkout-btn">Оформити замовлення</button>
+        <Link to="/checkout" className="checkout-btn">
+          Оформити замовлення
+        </Link>
       </div>
     </div>
   );

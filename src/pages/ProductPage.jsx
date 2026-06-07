@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import ProductCard from "../components/ProductCard";
+import { useContext } from "react";
+
+import { CartContext } from "../context/CartContext";
 
 import "./ProductPage.css";
 
@@ -14,36 +17,41 @@ export default function ProductPage() {
 
   const [relatedProducts, setRelatedProducts] = useState([]);
 
-  const addToCart = () => {
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const { cart, setCart } = useContext(CartContext);
 
+  const addToCart = () => {
     const existingItem = cart.find((item) => item.id === product.id);
 
+    let updatedCart;
+
     if (existingItem) {
-      existingItem.quantity += quantity;
+      updatedCart = cart.map((item) =>
+        item.id === product.id
+          ? {
+              ...item,
+              quantity: item.quantity + quantity,
+            }
+          : item,
+      );
     } else {
-      cart.push({
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        image_url: product.image_url,
-        quantity,
-      });
+      updatedCart = [
+        ...cart,
+        {
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image_url: product.image_url,
+          quantity,
+        },
+      ];
     }
 
-    localStorage.setItem("cart", JSON.stringify(cart));
+    setCart(updatedCart);
+
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
 
     alert("Товар додано до кошика");
   };
-
-  useEffect(() => {
-    fetch(`http://localhost:3000/products/${id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setProduct(data);
-      })
-      .catch((err) => console.error(err));
-  }, [id]);
 
   useEffect(() => {
     fetch(`http://localhost:3000/products/${id}`)

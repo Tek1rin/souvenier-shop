@@ -1,14 +1,16 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 import "./Header.css";
 import AuthModal from "./AuthModal";
 
 export default function Header() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
-  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const { cart } = useContext(CartContext);
 
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartCount = cart.length;
 
   return (
     <div className="page-wrapper">
