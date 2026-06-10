@@ -353,3 +353,71 @@ app.post("/login", async (req, res) => {
     });
   }
 });
+
+app.post("/orders", async (req, res) => {
+  try {
+    const {
+      userId,
+      items,
+      totalPrice,
+
+      firstName,
+      lastName,
+      phone,
+      city,
+      address,
+      comment,
+    } = req.body;
+
+    const orderResult = await pool.query(
+      `
+      INSERT INTO orders
+      (
+        user_id,
+        total_price,
+        first_name,
+        last_name,
+        phone,
+        city,
+        address,
+        comment
+      )
+      VALUES
+      (
+        $1,$2,$3,$4,$5,$6,$7,$8
+      )
+      RETURNING *
+      `,
+      [userId, totalPrice, firstName, lastName, phone, city, address, comment],
+    );
+
+    const order = orderResult.rows[0];
+
+    for (const item of items) {
+      await pool.query(
+        `
+        INSERT INTO order_items
+        (
+          order_id,
+          product_id,
+          quantity,
+          price
+        )
+        VALUES
+        (
+          $1,$2,$3,$4
+        )
+        `,
+        [order.id, item.id, item.quantity, item.price],
+      );
+    }
+
+    res.json(order);
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});

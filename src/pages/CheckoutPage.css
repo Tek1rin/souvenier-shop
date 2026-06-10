@@ -62,9 +62,29 @@
 .checkout-item {
   display: flex;
 
-  justify-content: space-between;
+  align-items: center;
 
-  margin-bottom: 12px;
+  gap: 12px;
+
+  margin-bottom: 16px;
+}
+
+.checkout-item-image {
+  width: 60px;
+
+  height: 60px;
+
+  object-fit: cover;
+
+  border-radius: 8px;
+}
+
+.checkout-item-info {
+  flex: 1;
+}
+
+.checkout-item-total {
+  font-weight: 600;
 }
 
 .checkout-total {
