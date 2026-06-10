@@ -12,12 +12,14 @@ import AdminUsers from "./pages/AdminUsers";
 import AdminOrders from "./pages/AdminOrders";
 import CheckoutPage from "./pages/CheckoutPage";
 import OrderSuccessPage from "./pages/OrderSuccessPage";
+import GiftAssistant from "./components/GiftAssistant";
 import "./App.css";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Header />
+      <GiftAssistant />
       <div style={{ padding: "20px" }}>
         <Routes>
           <Route path="/" element={<HomePage />} />
