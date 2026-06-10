@@ -50,9 +50,15 @@ export default function AuthModal({ isOpen, onClose }) {
         body: JSON.stringify(loginData),
       });
 
-      const user = await res.json();
+      const data = await res.json();
 
-      localStorage.setItem("user", JSON.stringify(user));
+      if (!res.ok) {
+        alert(data.error);
+
+        return;
+      }
+
+      localStorage.setItem("user", JSON.stringify(data));
 
       onClose();
 

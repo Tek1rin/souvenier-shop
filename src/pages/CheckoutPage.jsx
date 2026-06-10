@@ -26,6 +26,31 @@ export default function CheckoutPage() {
   );
 
   const submitOrder = async () => {
+    if (cart.length === 0) {
+      alert("Ваш кошик порожній");
+
+      return;
+    }
+
+    if (
+      !formData.firstName.trim() ||
+      !formData.phone.trim() ||
+      !formData.address.trim()
+    ) {
+      alert("Заповніть ім'я, телефон та адресу доставки");
+
+      return;
+    }
+
+    const cleanPhone = formData.phone.replace(/[\s()-]/g, "");
+
+    const phoneRegex = /^(\+380|380|0)\d{9}$/;
+
+    if (!phoneRegex.test(cleanPhone)) {
+      alert("Введіть коректний номер телефону");
+
+      return;
+    }
     try {
       const user = JSON.parse(localStorage.getItem("user"));
 
@@ -49,13 +74,11 @@ export default function CheckoutPage() {
 
       const order = await res.json();
 
-      alert(`Замовлення #${order.id} створено`);
-
       setCart([]);
 
-      localStorage.removeItem("cart");
+      navigate(`/order-success?id=${order.id}`);
 
-      navigate("/");
+      localStorage.removeItem("cart");
     } catch (err) {
       console.error(err);
     }
@@ -89,7 +112,8 @@ export default function CheckoutPage() {
         />
 
         <input
-          placeholder="Телефон"
+          type="tel"
+          placeholder="+380671234567"
           value={formData.phone}
           onChange={(e) =>
             setFormData({

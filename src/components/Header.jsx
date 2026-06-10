@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
@@ -11,6 +11,18 @@ export default function Header() {
   const { cart } = useContext(CartContext);
 
   const cartCount = cart.length;
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const navigate = useNavigate();
+
+  const handleProfileClick = () => {
+    if (user) {
+      navigate("/profile");
+    } else {
+      setIsAuthOpen(true);
+    }
+  };
 
   return (
     <div className="page-wrapper">
@@ -37,7 +49,7 @@ export default function Header() {
               {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
             </Link>
 
-            <button onClick={() => setIsAuthOpen(true)}>
+            <button onClick={handleProfileClick}>
               <img className="nav-icon" src="profile.png" alt="Профіль" />
             </button>
           </div>

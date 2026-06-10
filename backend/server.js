@@ -421,3 +421,117 @@ app.post("/orders", async (req, res) => {
     });
   }
 });
+
+app.get("/orders/user/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const result = await pool.query(
+      `
+      SELECT *
+      FROM orders
+      WHERE user_id = $1
+      ORDER BY created_at DESC
+      `,
+      [id],
+    );
+
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});
+
+app.get("/orders/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const result = await pool.query(
+      `
+      SELECT
+        oi.quantity,
+        oi.price,
+
+        p.id,
+        p.name,
+        p.image_url
+
+      FROM order_items oi
+
+      JOIN products p
+      ON oi.product_id = p.id
+
+      WHERE oi.order_id = $1
+      `,
+      [id],
+    );
+
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});
+
+app.get("/orders", async (req, res) => {
+  try {
+    const result = await pool.query(
+      `
+      SELECT
+        orders.*,
+        users.email
+
+      FROM orders
+
+      LEFT JOIN users
+      ON orders.user_id = users.id
+
+      ORDER BY created_at DESC
+      `,
+    );
+
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});
+
+app.put("/orders/:id/status", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const { status } = req.body;
+
+    const result = await pool.query(
+      `
+      UPDATE orders
+
+      SET status = $1
+
+      WHERE id = $2
+
+      RETURNING *
+      `,
+      [status, id],
+    );
+
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      error: err.message,
+    });
+  }
+});
