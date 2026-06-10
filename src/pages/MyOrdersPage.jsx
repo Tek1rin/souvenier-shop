@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import "./MyOrdersPage.css";
 
 export default function MyOrdersPage() {
   const [orders, setOrders] = useState([]);
@@ -24,20 +25,25 @@ export default function MyOrdersPage() {
   }, []);
 
   return (
-    <div>
+    <div className="orders-page">
       <h1>Мої замовлення</h1>
+      <div className="orders-list">
+        {orders.map((order) => (
+          <div className="order-card" key={order.id}>
+            <div className="order-info">
+              <h3>Замовлення #{order.id}</h3>
 
-      {orders.map((order) => (
-        <div key={order.id}>
-          <h3>Замовлення #{order.id}</h3>
+              <p>Статус: {statusLabels[order.status]}</p>
 
-          <p>Статус: {statusLabels[order.status]}</p>
+              <p>Сума: {order.total_price} €</p>
+            </div>
 
-          <p>Сума: {order.total_price} €</p>
-
-          <Link to={`/profile/orders/${order.id}`}>Переглянути</Link>
-        </div>
-      ))}
+            <Link className="order-link" to={`/profile/orders/${order.id}`}>
+              Переглянути
+            </Link>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

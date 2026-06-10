@@ -1,4 +1,5 @@
 import { Navigate, useNavigate, Link } from "react-router-dom";
+import "./ProfilePage.css";
 
 export default function ProfilePage() {
   const navigate = useNavigate();
@@ -16,24 +17,30 @@ export default function ProfilePage() {
   };
 
   return (
-    <div>
-      <h1>Мій профіль</h1>
+    <div className="profile-page">
+      <div className="profile-card">
+        <h1>Мій профіль</h1>
 
-      <p>
-        <strong>Логін:</strong> {user.username}
-      </p>
+        <div className="profile-info">
+          <p>
+            <strong>Логін:</strong> {user.username}
+          </p>
 
-      <p>
-        <strong>Email:</strong> {user.email}
-      </p>
+          <p>
+            <strong>Email:</strong> {user.email}
+          </p>
+        </div>
 
-      <Link to="/profile/orders" className="profile-btn">
-        Мої замовлення
-      </Link>
+        <div className="profile-actions">
+          <Link to="/profile/orders" className="profile-btn">
+            Мої замовлення
+          </Link>
 
-      <button className="logout-btn" onClick={logout}>
-        Вийти
-      </button>
+          <button className="logout-btn" onClick={logout}>
+            Вийти
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,14 +1,16 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { useContext } from "react";
+import { useState, useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import "./Header.css";
 import AuthModal from "./AuthModal";
+import { useSearch } from "../context/SearchContext";
 
 export default function Header() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
   const { cart } = useContext(CartContext);
+
+  const { searchQuery, setSearchQuery } = useSearch();
 
   const cartCount = cart.length;
 
@@ -36,7 +38,16 @@ export default function Header() {
           </div>
 
           <div className="nav-center">
-            <input type="text" placeholder="Search..." />
+            <input
+              type="text"
+              placeholder="Пошук..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+
+                navigate("/catalog");
+              }}
+            />
           </div>
 
           <div className="nav-right">
@@ -55,32 +66,6 @@ export default function Header() {
           </div>
         </nav>
 
-        <div className="categories-bar">
-          <div className="category-item">
-            <Link to="/catalog">Значки</Link>
-          </div>
-          <div className="category-item">
-            <Link to="/catalog">Брелоки</Link>
-          </div>
-          <div className="category-item">
-            <Link to="/catalog">Магніти</Link>
-          </div>
-          <div className="category-item">
-            <Link to="/catalog">Чашки</Link>
-          </div>
-          <div className="category-item">
-            <Link to="/catalog">Келихи</Link>
-          </div>
-          <div className="category-item">
-            <Link to="/catalog">Термокухлі</Link>
-          </div>
-          <div className="category-item">
-            <Link to="/catalog">Стікери</Link>
-          </div>
-          <div className="category-item">
-            <Link to="/catalog">Фігурки</Link>
-          </div>
-        </div>
         <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
       </header>
     </div>

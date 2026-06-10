@@ -1,19 +1,25 @@
 import "./FiltersSidebar.css";
 
 export default function FiltersSidebar({
+  categories,
   selectedCategory,
-
   setSelectedCategory,
 
   searchQuery,
-
   setSearchQuery,
+
+  minPrice,
+  setMinPrice,
+
+  maxPrice,
+  setMaxPrice,
 }) {
   return (
     <aside className="filters-sidebar">
       <h2>Фільтри</h2>
 
       <input
+        className="search-input"
         type="text"
         placeholder="Пошук..."
         value={searchQuery}
@@ -21,32 +27,50 @@ export default function FiltersSidebar({
       />
 
       <div className="filters-group">
-        <label>
-          <input
-            type="radio"
-            checked={selectedCategory === ""}
-            onChange={() => setSelectedCategory("")}
-          />
-          Усі
-        </label>
+        <h3>Категорії</h3>
 
-        <label>
-          <input
-            type="radio"
-            checked={selectedCategory === "Магніти"}
-            onChange={() => setSelectedCategory("Магніти")}
-          />
-          Магніти
-        </label>
+        <div className="category-option">
+          <label>
+            <input
+              type="radio"
+              checked={selectedCategory === ""}
+              onChange={() => setSelectedCategory("")}
+            />
+            Усі товари
+          </label>
+        </div>
 
-        <label>
-          <input
-            type="radio"
-            checked={selectedCategory === "Горнятка"}
-            onChange={() => setSelectedCategory("Горнятка")}
-          />
-          Горнятка
-        </label>
+        {categories.map((category) => (
+          <div key={category.id} className="category-option">
+            <label>
+              <input
+                type="radio"
+                checked={selectedCategory === String(category.id)}
+                onChange={() => setSelectedCategory(String(category.id))}
+              />
+
+              {category.name}
+            </label>
+          </div>
+        ))}
+      </div>
+
+      <div className="filters-group">
+        <h3>Ціна</h3>
+
+        <input
+          type="number"
+          placeholder="Від"
+          value={minPrice}
+          onChange={(e) => setMinPrice(e.target.value)}
+        />
+
+        <input
+          type="number"
+          placeholder="До"
+          value={maxPrice}
+          onChange={(e) => setMaxPrice(e.target.value)}
+        />
       </div>
     </aside>
   );

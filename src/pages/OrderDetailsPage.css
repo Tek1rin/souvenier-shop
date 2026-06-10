@@ -1,0 +1,49 @@
+.order-details-page {
+  max-width: 1000px;
+
+  margin: 0 auto;
+
+  padding: 30px 20px;
+}
+
+.order-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 20px;
+
+  margin-bottom: 15px;
+
+  background: white;
+
+  border-radius: 16px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.order-item img {
+  width: 90px;
+
+  height: 90px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+}
+
+.order-item-info {
+  flex: 1;
+}
+
+.order-summary {
+  margin-top: 25px;
+
+  text-align: right;
+
+  font-size: 22px;
+
+  font-weight: bold;
+}

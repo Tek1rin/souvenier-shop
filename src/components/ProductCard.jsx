@@ -1,9 +1,11 @@
-import { useState } from "react";
 import "./ProductCard.css";
 import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 export default function ProductCard({ product }) {
-  const [isActive, setIsActive] = useState(false);
+  const { cart, addToCart, removeItem } = useCart();
+
+  const isInCart = cart.some((item) => item.id === product.id);
 
   console.log(product.name, product.image_url);
 
@@ -19,22 +21,24 @@ export default function ProductCard({ product }) {
         <p>{product.price} грн</p>
 
         <button
-          className={`icon-btn ${isActive ? "active" : ""}`}
+          className={`icon-btn ${isInCart ? "active" : ""}`}
           onClick={(e) => {
             e.preventDefault();
 
-            setIsActive(!isActive);
+            if (isInCart) {
+              removeItem(product.id);
+            } else {
+              addToCart(product);
+            }
           }}
         >
           <span className="add-to-cart">
             <img
               className="add-to-cart-icon"
-              src="/addtocart.png"
+              src={isInCart ? "/removefromcart.png" : "/addtocart.png"}
               alt="До кошику"
             />
           </span>
-
-          <span className="icon-close">✖</span>
         </button>
       </div>
     </Link>

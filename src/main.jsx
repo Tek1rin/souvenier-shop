@@ -4,11 +4,14 @@ import "./index.css";
 import App from "./App.jsx";
 
 import { CartProvider } from "./context/CartContext";
+import { SearchProvider } from "./context/SearchContext.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <CartProvider>
-      <App />
-    </CartProvider>
+    <SearchProvider>
+      <CartProvider>
+        <App />
+      </CartProvider>
+    </SearchProvider>
   </StrictMode>,
 );

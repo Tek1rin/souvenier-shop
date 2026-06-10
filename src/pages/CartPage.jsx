@@ -50,6 +50,18 @@ export default function CartPage() {
     setCart(updatedCart);
   };
 
+  if (cart.length === 0) {
+    return (
+      <div className="empty-cart">
+        <h2>🛒 Ваш кошик порожній</h2>
+
+        <p>Додайте товари до кошика, щоб оформити замовлення</p>
+
+        <Link to="/catalog">Перейти до каталогу</Link>
+      </div>
+    );
+  }
+
   return (
     <div className="cart-page">
       <div className="cart-items">

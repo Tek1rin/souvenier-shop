@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import FiltersSidebar from "../components/FiltersSidebar";
 import ProductsGrid from "../components/ProductsGrid";
+import { useSearch } from "../context/SearchContext";
 
 import "./CatalogPage.css";
 
@@ -9,11 +10,22 @@ export default function CatalogPage() {
   // Все товары
   const [products, setProducts] = useState([]);
 
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/categories")
+      .then((res) => res.json())
+      .then((data) => setCategories(data));
+  }, []);
+
   // Выбранная категория
   const [selectedCategory, setSelectedCategory] = useState("");
 
-  // Поисковый запрос
-  const [searchQuery, setSearchQuery] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+
+  const [maxPrice, setMaxPrice] = useState("");
+
+  const { searchQuery, setSearchQuery } = useSearch();
 
   // Загрузка товаров
   useEffect(() => {
@@ -27,27 +39,45 @@ export default function CatalogPage() {
   const filteredProducts = products.filter((product) => {
     // Фильтр по категории
     const matchesCategory =
-      selectedCategory === "" || product.category === selectedCategory;
+      selectedCategory === "" ||
+      product.category_id === Number(selectedCategory);
 
     // Фильтр по поиску
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(searchQuery.toLowerCase());
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.description.toLowerCase().includes(searchQuery.toLowerCase());
 
-    return matchesCategory && matchesSearch;
+    const matchesPrice =
+      (minPrice === "" || product.price >= Number(minPrice)) &&
+      (maxPrice === "" || product.price <= Number(maxPrice));
+
+    return matchesCategory && matchesSearch && matchesPrice;
   });
 
   return (
     <div className="container">
       <div className="catalog-page">
         <FiltersSidebar
+          categories={categories}
           selectedCategory={selectedCategory}
           setSelectedCategory={setSelectedCategory}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
+          minPrice={minPrice}
+          setMinPrice={setMinPrice}
+          maxPrice={maxPrice}
+          setMaxPrice={setMaxPrice}
         />
 
-        <ProductsGrid products={filteredProducts} />
+        {filteredProducts.length === 0 ? (
+          <div className="empty-results">
+            <h2>🔍 Товарів не знайдено</h2>
+
+            <p>Спробуйте змінити параметри пошуку</p>
+          </div>
+        ) : (
+          <ProductsGrid products={filteredProducts} />
+        )}
       </div>
     </div>
   );
