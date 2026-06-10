@@ -482,8 +482,7 @@ app.get("/orders/:id", async (req, res) => {
 
 app.get("/orders", async (req, res) => {
   try {
-    const result = await pool.query(
-      `
+    const result = await pool.query(`
       SELECT
         orders.*,
         users.email
@@ -493,9 +492,8 @@ app.get("/orders", async (req, res) => {
       LEFT JOIN users
       ON orders.user_id = users.id
 
-      ORDER BY created_at DESC
-      `,
-    );
+      ORDER BY orders.created_at DESC
+    `);
 
     res.json(result.rows);
   } catch (err) {

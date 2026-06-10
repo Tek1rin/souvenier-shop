@@ -8,6 +8,10 @@ export default function AdminSidebar() {
       <Link to="/admin/products">Товари</Link>
 
       <Link to="/admin/users">Користувачі</Link>
+
+      <li>
+        <Link to="/admin/orders">Замовлення</Link>
+      </li>
     </div>
   );
 }

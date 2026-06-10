@@ -8,6 +8,13 @@ export default function MyOrdersPage() {
 
   console.log(user);
 
+  const statusLabels = {
+    new: "🟡 Нове",
+    processing: "🔵 В обробці",
+    shipped: "🟣 Відправлено",
+    completed: "🟢 Завершено",
+  };
+
   useEffect(() => {
     fetch(`http://localhost:3000/orders/user/${user.id}`)
       .then((res) => res.json())
@@ -24,7 +31,7 @@ export default function MyOrdersPage() {
         <div key={order.id}>
           <h3>Замовлення #{order.id}</h3>
 
-          <p>Статус: {order.status}</p>
+          <p>Статус: {statusLabels[order.status]}</p>
 
           <p>Сума: {order.total_price} €</p>
 

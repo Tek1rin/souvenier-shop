@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-
+import { Navigate } from "react-router-dom";
 import AdminSidebar from "../components/AdminSidebar";
-
 import "./Admin.css";
 
 export default function AdminUsers() {
+  const user = JSON.parse(localStorage.getItem("user"));
+
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
@@ -13,6 +14,10 @@ export default function AdminUsers() {
       .then((data) => setUsers(data))
       .catch((err) => console.error(err));
   }, []);
+
+  if (!user || user.role !== "admin") {
+    return <Navigate to="/" />;
+  }
 
   const changeRole = async (id, role) => {
     try {

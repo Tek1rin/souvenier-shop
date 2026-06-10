@@ -32,3 +32,26 @@
 
   border-bottom: 1px solid #ddd;
 }
+
+.status-select {
+  border: none;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+
+.status-select.new {
+  background: #fff3cd;
+}
+
+.status-select.processing {
+  background: #cfe2ff;
+}
+
+.status-select.shipped {
+  background: #e2d9f3;
+}
+
+.status-select.completed {
+  background: #d1e7dd;
+}

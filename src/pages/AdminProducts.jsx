@@ -1,8 +1,11 @@
 import AdminSidebar from "../components/AdminSidebar";
 import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
 import "./Admin.css";
 
 export default function AdminProducts() {
+  const user = JSON.parse(localStorage.getItem("user"));
+
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -24,6 +27,10 @@ export default function AdminProducts() {
   });
 
   const [editingProduct, setEditingProduct] = useState(null);
+
+  if (!user || user.role !== "admin") {
+    return <Navigate to="/" />;
+  }
 
   const saveProduct = async () => {
     try {
