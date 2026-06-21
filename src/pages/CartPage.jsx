@@ -73,10 +73,10 @@ export default function CartPage() {
               <h3>{item.name}</h3>
 
               <p>
-                {item.price} € × {item.quantity}
+                {item.price} ₴ × {item.quantity}
               </p>
 
-              <p>Всього: {item.price * item.quantity} €</p>
+              <p>Всього: {item.price * item.quantity} ₴</p>
 
               <div className="quantity-controls">
                 <button onClick={() => decreaseQuantity(item.id)}>-</button>
@@ -100,7 +100,7 @@ export default function CartPage() {
       <div className="cart-summary">
         <h2>Разом</h2>
 
-        <div className="cart-total">{totalPrice} €</div>
+        <div className="cart-total">{totalPrice} ₴</div>
 
         <Link to="/checkout" className="checkout-btn">
           Оформити замовлення

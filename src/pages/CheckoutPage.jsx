@@ -176,17 +176,17 @@ export default function CheckoutPage() {
               <h4>{item.name}</h4>
 
               <p>
-                {item.price} € × {item.quantity}
+                {item.price} ₴ × {item.quantity}
               </p>
             </div>
 
             <div className="checkout-item-total">
-              {item.price * item.quantity} €
+              {item.price * item.quantity} ₴
             </div>
           </div>
         ))}
 
-        <div className="checkout-total">Разом: {totalPrice} €</div>
+        <div className="checkout-total">Разом: {totalPrice} ₴</div>
       </div>
     </div>
   );

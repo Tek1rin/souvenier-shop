@@ -3,11 +3,11 @@ import { useEffect, useState } from "react";
 import FiltersSidebar from "../components/FiltersSidebar";
 import ProductsGrid from "../components/ProductsGrid";
 import { useSearch } from "../context/SearchContext";
+import { useSearchParams } from "react-router-dom";
 
 import "./CatalogPage.css";
 
 export default function CatalogPage() {
-  // Все товары
   const [products, setProducts] = useState([]);
 
   const [categories, setCategories] = useState([]);
@@ -18,16 +18,20 @@ export default function CatalogPage() {
       .then((data) => setCategories(data));
   }, []);
 
-  // Выбранная категория
-  const [selectedCategory, setSelectedCategory] = useState("");
-
   const [minPrice, setMinPrice] = useState("");
 
   const [maxPrice, setMaxPrice] = useState("");
 
   const { searchQuery, setSearchQuery } = useSearch();
 
-  // Загрузка товаров
+  const [searchParams] = useSearchParams();
+
+  const categoryFromUrl = searchParams.get("category");
+
+  const [selectedCategory, setSelectedCategory] = useState(
+    categoryFromUrl ? Number(categoryFromUrl) : "",
+  );
+
   useEffect(() => {
     fetch("http://localhost:3000/products")
       .then((res) => res.json())
@@ -35,14 +39,11 @@ export default function CatalogPage() {
       .catch((err) => console.error(err));
   }, []);
 
-  // Фильтрация товаров
   const filteredProducts = products.filter((product) => {
-    // Фильтр по категории
     const matchesCategory =
       selectedCategory === "" ||
       product.category_id === Number(selectedCategory);
 
-    // Фильтр по поиску
     const matchesSearch =
       product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       product.description.toLowerCase().includes(searchQuery.toLowerCase());

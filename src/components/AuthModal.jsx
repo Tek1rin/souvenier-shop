@@ -78,6 +78,7 @@ export default function AuthModal({ isOpen, onClose }) {
             <h2>Авторизація</h2>
 
             <input
+              className="auth-input"
               type="email"
               placeholder="Email"
               value={loginData.email}
@@ -90,6 +91,7 @@ export default function AuthModal({ isOpen, onClose }) {
             />
 
             <input
+              className="auth-input"
               type="password"
               placeholder="Пароль"
               value={loginData.password}
@@ -101,7 +103,9 @@ export default function AuthModal({ isOpen, onClose }) {
               }
             />
 
-            <button onClick={login}>Увійти</button>
+            <button className="auth-btn" onClick={login}>
+              Увійти
+            </button>
 
             <p>
               Немає акаунта?
@@ -115,6 +119,7 @@ export default function AuthModal({ isOpen, onClose }) {
             <h2>Реєстрація</h2>
 
             <input
+              className="auth-input"
               type="text"
               placeholder="Логін"
               value={registerData.username}
@@ -127,6 +132,7 @@ export default function AuthModal({ isOpen, onClose }) {
             />
 
             <input
+              className="auth-input"
               type="email"
               placeholder="Електронна пошта"
               value={registerData.email}
@@ -139,6 +145,7 @@ export default function AuthModal({ isOpen, onClose }) {
             />
 
             <input
+              className="auth-input"
               type="password"
               placeholder="Пароль"
               value={registerData.password}
@@ -150,7 +157,9 @@ export default function AuthModal({ isOpen, onClose }) {
               }
             />
 
-            <button onClick={register}>Зареєструватися</button>
+            <button className="auth-btn" onClick={register}>
+              Зареєструватися
+            </button>
 
             <p>
               Вже є акаунт?

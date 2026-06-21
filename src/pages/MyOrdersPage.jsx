@@ -35,7 +35,7 @@ export default function MyOrdersPage() {
 
               <p>Статус: {statusLabels[order.status]}</p>
 
-              <p>Сума: {order.total_price} €</p>
+              <p>Сума: {order.total_price} ₴</p>
             </div>
 
             <Link className="order-link" to={`/profile/orders/${order.id}`}>

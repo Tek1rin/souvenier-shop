@@ -4,6 +4,7 @@ import { CartContext } from "../context/CartContext";
 import "./Header.css";
 import AuthModal from "./AuthModal";
 import { useSearch } from "../context/SearchContext";
+import GiftAssistant from "./GiftAssistant";
 
 export default function Header() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -13,6 +14,8 @@ export default function Header() {
   const { searchQuery, setSearchQuery } = useSearch();
 
   const cartCount = cart.length;
+
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   const user = JSON.parse(localStorage.getItem("user"));
 
@@ -35,6 +38,9 @@ export default function Header() {
               {" "}
               <img className="nav-logo" src="logo-grey.png" alt="Головна" />
             </Link>
+            <button className="gift-btn" onClick={() => setAssistantOpen(true)}>
+              🎁 Підібрати подарунок
+            </button>
           </div>
 
           <div className="nav-center">
@@ -67,6 +73,20 @@ export default function Header() {
         </nav>
 
         <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
+
+        {assistantOpen && (
+          <div
+            className="assistant-overlay"
+            onClick={() => setAssistantOpen(false)}
+          >
+            <div
+              className="assistant-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <GiftAssistant onClose={() => setAssistantOpen(false)} />
+            </div>
+          </div>
+        )}
       </header>
     </div>
   );

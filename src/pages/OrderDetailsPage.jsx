@@ -34,11 +34,11 @@ export default function OrderDetailsPage() {
 
               <p>Кількість: {item.quantity}</p>
 
-              <p>Ціна: {item.price} €</p>
+              <p>Ціна: {item.price} ₴</p>
             </div>
           </div>
         ))}
-        <div className="order-summary">Разом: {totalPrice.toFixed(2)} €</div>
+        <div className="order-summary">Разом: {totalPrice.toFixed(2)} ₴</div>
       </div>
     </div>
   );

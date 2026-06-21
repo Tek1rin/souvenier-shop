@@ -87,7 +87,7 @@ export default function ProductPage() {
         <div className="product-info">
           <h1 className="product-title">{product.name}</h1>
 
-          <div className="product-price">{product.price} €</div>
+          <div className="product-price">{product.price} ₴</div>
 
           <div className="product-stock">
             В наявності: {product.stock_quantity}
@@ -118,7 +118,6 @@ export default function ProductPage() {
         </div>
       </div>
 
-      {/* Рекомендации */}
       <div className="related-products">
         <h2>Вам також може сподобатись</h2>
 

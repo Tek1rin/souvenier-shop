@@ -78,7 +78,11 @@ export default function GiftAssistant({ onClose }) {
       <div className="assistant-header">
         <h2>🎁 Помічник вибору подарунка</h2>
 
-        {onClose && <button onClick={onClose}>✖</button>}
+        {onClose && (
+          <button className="assistant-close" onClick={onClose}>
+            ✖
+          </button>
+        )}
       </div>
 
       <div className="assistant-chat">
@@ -107,6 +111,8 @@ export default function GiftAssistant({ onClose }) {
 
           <button
             onClick={() => {
+              onClose?.();
+
               navigate(`/catalog?category=${winnerCategory}`);
             }}
           >
