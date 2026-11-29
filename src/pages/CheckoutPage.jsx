@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 
 import { useNavigate } from "react-router-dom";
 
@@ -11,14 +11,24 @@ export default function CheckoutPage() {
 
   const { cart, setCart } = useContext(CartContext);
 
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    phone: "",
-    city: "",
-    address: "",
-    comment: "",
+  const [formData, setFormData] = useState(() => {
+    const saved = localStorage.getItem("checkoutData");
+
+    return saved
+      ? JSON.parse(saved)
+      : {
+          firstName: "",
+          lastName: "",
+          phone: "",
+          city: "",
+          address: "",
+          comment: "",
+        };
   });
+
+  useEffect(() => {
+    localStorage.setItem("checkoutData", JSON.stringify(formData));
+  }, [formData]);
 
   const totalPrice = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
